@@ -1,0 +1,101 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  color: #23323c; background: #263748; font-synthesis: none;
+  --bar: 38px; --dock-space: 96px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; background: none; }
+button:focus-visible { outline: 3px solid #429fe9; outline-offset: 3px; }
+.desktop { position: relative; height: 100dvh; width: 100vw; overflow: hidden; user-select: none; isolation: isolate; }
+.bg-alpine, .bg-tide, .bg-dusk { background-position: center; background-size: cover; background-repeat: no-repeat; }
+.bg-alpine { background-color: #344c64; background-image: url('/alpine.jpg'); }
+.bg-tide { background-color: #174453; background-image: radial-gradient(ellipse at 86% 125%, #203941 12%, #426a6d 35%, transparent 67%), radial-gradient(ellipse at 25% 0, #9ec3b0, #38828b 46%, #164c60 76%); }
+.bg-dusk { background-color: #4b395d; background-image: radial-gradient(ellipse at 12% 110%, #34335b 20%, #695579 46%, transparent 68%), radial-gradient(ellipse at 78% 90%, #f3a581 8%, #cf8c91 48%, #725f8c 82%); }
+.system-bar { height: var(--bar); display: flex; align-items: center; padding: 0 19px 0 11px; gap: 3px; position: relative; z-index: 30;
+  color: #fff; background: rgba(22,34,48,.48); border-bottom: 1px solid #ffffff24; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); font-size: 13px; }
+.system-bar.native { padding-left: 83px; }
+.system-bar button { display: inline-flex; gap: 8px; align-items: center; padding: 5px 10px; border-radius: 5px; }
+.system-bar button:hover, .system-bar button[aria-expanded=true] { background: #ffffff26; }
+.system-bar .brand { font-size: 16px; font-weight: 700; letter-spacing: -.045em; }
+.bar-space { flex: 1; height: 100%; }
+.clock { margin-left: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clock span { margin-right: 5px; }
+.menu-anchor { position: relative; }
+.popup { position: absolute; top: calc(100% + 6px); left: 0; min-width: 155px; padding: 5px; border-radius: 10px; background: #f7f9fcf5; color: #182a36; box-shadow: 0 8px 25px #10203244; border: 1px solid #ffffffa0; }
+.popup.align-right { left: auto; right: 0; }
+.popup button, .popup > span { width: 100%; text-align: left; justify-content: space-between; padding: 7px 10px; }
+.popup > span { display: block; color: #596971; }
+.system-bar .popup button:hover { background: #deeaef; }
+.stage { position: absolute; top: var(--bar); left: 0; right: 0; bottom: var(--dock-space); outline: 0; }
+.desktop-icons { position: absolute; right: 17px; top: 20px; display: grid; gap: 7px; }
+.desktop-icons button { width: 86px; min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border-radius: 9px;
+  color: white; font-size: 13px; font-weight: 600; text-shadow: 0 1px 4px #132236, 0 0 7px #142a3799; }
+.desktop-icons button:hover { background: #d3e7f31c; }
+.desktop-icons button:focus { background: #b8d4ea39; outline: 1px solid #e2efff88; }
+.folder-art { width: 52px; height: 41px; position: relative; display: block; filter: drop-shadow(0 3px 3px #13263555); }
+.folder-art::before, .folder-art i, .folder-art::after { content: ''; position: absolute; left: 0; border-radius: 5px; }
+.folder-art::before { top: 0; width: 42%; height: 13px; background: #91dbf5; }
+.folder-art i { inset: 5px 0 1px; background: #99dff3; }
+.folder-art::after { inset: 11px -1px 0; border-top: 1px solid #b8eaff; background: linear-gradient(#69c1e5, #4594c9); box-shadow: inset 0 -1px 1px #32759e; }
+.folder-art svg { position: absolute; z-index: 1; width: 18px; height: 18px; left: 17px; bottom: 5px; color: #19557878; }
+.folder-library { filter: hue-rotate(-25deg) saturate(.77) drop-shadow(0 3px 3px #13263555); }
+.dock { position: absolute; z-index: 25; left: 50%; bottom: 15px; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; padding: 8px 10px 3px; border-radius: 23px;
+  background: linear-gradient(155deg,#e9f2f24d,#dceafa2e); box-shadow: inset 0 1px #ffffff44, 0 7px 22px #0b1e3455; border: 1px solid #f4f8ff5c; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.dock button { position: relative; padding: 0 3px; display: grid; justify-items: center; align-content: start; gap: 4px; }
+.dock button:last-child { margin-left: 7px; }
+.dock button:last-child::before { content: ''; position: absolute; left: -8px; width: 1px; height: 36px; top: 7px; background: #ebf7ff55; }
+.dock button > i { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.dock button[data-running=true] > i { background: #e4eff7; }
+.dock button[data-focused=true] > i { background: #fff; box-shadow: 0 0 5px #fff9; }
+.app-icon { display: inline-grid; place-items: center; width: 49px; height: 49px; border-radius: 13px; color: white;
+  background: linear-gradient(155deg,var(--hi),var(--lo)); box-shadow: inset 0 1px 1px #ffffffa3, inset 0 -1px 2px #0003, 0 2px 4px #17314050; flex-shrink: 0; }
+.app-icon svg { width: 59%; height: 59%; filter: drop-shadow(0 1px 1px #0002); }
+.icon-files { --hi: #8dd7ff; --lo: #347cc7; }
+.icon-browser { --hi: #4ecfc6; --lo: #19677e; }
+.icon-terminal { --hi: #445464; --lo: #152330; color: #dbece2; }
+.icon-editor { --hi: #fff5d6; --lo: #e5b86b; color: #624a34; }
+.icon-assistant { --hi: #d1afff; --lo: #7761b3; }
+.icon-settings { --hi: #d3dfe5; --lo: #879ba6; color: #344a57; }
+.desktop-icons .app-icon { width: 42px; height: 42px; border-radius: 11px; }
+.dock .app-icon { transition: transform 140ms ease; }
+.dock button:hover .app-icon { transform: translateY(-3px); }
+.dock-label { display: none; position: absolute; bottom: calc(100% + 14px); padding: 5px 9px; border-radius: 6px; background: #182a3ae8; color: white; white-space: nowrap; font-size: 12px; }
+.dock button:hover .dock-label, .dock button:focus-visible .dock-label { display: block; }
+.app-window { position: absolute; display: flex; flex-direction: column; overflow: hidden; border-radius: 13px; background: #f9fafb; box-shadow: 0 4px 13px #101f322e; border: 1px solid #fff9; outline: 0; }
+.app-window[data-active=true] { box-shadow: 0 16px 44px #0d1c364a, 0 2px 7px #0d22332e; }
+.app-window.maximized { border-radius: 1px; }
+.titlebar { flex: 0 0 42px; position: relative; display: flex; align-items: center; justify-content: center; background: #e9eef1; color: #263746; border-bottom: 1px solid #d1d8dd; touch-action: none; }
+.titlebar strong { font-size: 13px; }
+.titlebar > span { position: absolute; right: 16px; color: #526571; font-size: 11px; }
+.window-controls { display: flex; position: absolute; left: 14px; gap: 7px; }
+.window-controls button { padding: 0; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #0002; }
+.window-controls svg { width: 9px; height: 9px; opacity: 0; stroke-width: 3; }
+.window-controls:hover svg, .window-controls button:focus-visible svg { opacity: 1; }
+.window-controls .close { background: #f68680; } .window-controls .min { background: #edc261; } .window-controls .max { background: #78c3a0; }
+.app-window[data-active=false] .window-controls button { background: #c9d1d4; }
+.window-body { flex: 1; min-height: 0; overflow: auto; user-select: text; }
+.resize { position: absolute; touch-action: none; }
+.edge-n,.edge-s { left: 8px; right: 8px; height: 5px; cursor: ns-resize; }.edge-n { top: 0; }.edge-s { bottom: 0; }
+.edge-e,.edge-w { top: 8px; bottom: 8px; width: 5px; cursor: ew-resize; }.edge-e { right: 0; }.edge-w { left: 0; }
+.edge-ne,.edge-se,.edge-nw,.edge-sw { width: 12px; height: 12px; }
+.edge-ne,.edge-sw { cursor: nesw-resize; }.edge-se,.edge-nw { cursor: nwse-resize; }
+.edge-ne { right: 0; top: 0; }.edge-se { right: 0; bottom: 0; }.edge-sw { bottom: 0; left: 0; }.edge-nw { top: 0; left: 0; }
+.settings-content { padding: 23px 25px; }
+.window-body h2 { font-size: 17px; margin: 0 0 17px; letter-spacing: -.025em; }
+.wallpaper-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.wallpaper-list button { padding: 0; text-align: left; font-size: 12px; }
+.wallpaper-list button[aria-pressed=true] .swatch { outline: 2px solid #347eaa; outline-offset: 2px; }
+.swatch { display: block; height: 76px; border-radius: 7px; margin-bottom: 9px; }
+.settings-note,.app-empty p { color: #54646e; font-size: 13px; line-height: 1.6; }
+.settings-note { margin: 25px 0 0; }
+.app-empty { height: 100%; min-height: 155px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.app-empty h2 { margin: 14px 0 0; }
+.app-empty p { margin: 6px 12px; text-align: center; }
+.app-empty small { display: flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; color: #586873; }
+.save-error,.startup-error { background: #fff6e8; color: #533c28; padding: 13px; border-radius: 8px; }
+.save-error { position: absolute; top: 49px; left: 14px; z-index: 45; font-size: 13px; }
+.save-error button,.startup-error button { text-decoration: underline; }
+@media (max-width: 650px) { .dock { gap: 2px; } .clock span { display: none; } .desktop-icons { right: 7px; } }
+@media (max-width: 420px) { .dock .app-icon { width: 38px; height: 38px; border-radius: 10px; } .system-bar { padding-right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .dock .app-icon { transition: none; } }

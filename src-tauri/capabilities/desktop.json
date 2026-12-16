@@ -1,0 +1,14 @@
+{
+  "identifier": "desktop",
+  "description": "Native window operations used by the local Aos desktop",
+  "windows": ["main"],
+  "permissions": [
+    "allow-prepare-workspace",
+    "allow-workspace-files",
+    "allow-attach-terminal", "allow-read-terminal", "allow-write-terminal",
+    "allow-resize-terminal", "allow-close-terminal",
+    "allow-load-desktop", "allow-save-layout", "allow-enable-assistant-shortcut",
+    "core:window:allow-start-dragging", "core:window:allow-destroy",
+    "core:event:allow-listen", "core:event:allow-unlisten"
+  ]
+}

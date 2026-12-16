@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test';
+
+test('overlapping windows route keyboard focus and restore drag/resize geometry', async ({ page }, info) => {
+  await page.goto('/');
+  const dock = page.getByRole('navigation', { name: 'Dock' });
+  await expect(dock.getByRole('button')).toHaveCount(6);
+  await page.screenshot({ path: info.outputPath('desktop.png') });
+  await dock.getByRole('button', { name: '파일', exact: true }).click();
+  const files = page.getByRole('dialog', { name: '파일', exact: true });
+  await dock.getByRole('button', { name: '시스템 설정' }).click();
+  const settings = page.getByRole('dialog', { name: '시스템 설정' });
+  await files.locator('.titlebar').click({ position: { x: 8, y: 14 } });
+  await expect(files).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(files.getByRole('button', { name: '파일 닫기' })).toBeFocused();
+  const start = (await files.boundingBox())!;
+  await page.mouse.move(start.x + 200, start.y + 20);
+  await page.mouse.down(); await page.mouse.move(start.x + 245, start.y + 43, { steps: 8 }); await page.mouse.up();
+  const moved = (await files.boundingBox())!;
+  expect(moved.x).toBe(start.x + 45); expect(moved.y).toBe(start.y + 23);
+  const grip = (await files.locator('[data-resize=se]').boundingBox())!;
+  await page.mouse.move(grip.x + 3, grip.y + 3); await page.mouse.down();
+  await page.mouse.move(grip.x + 67, grip.y + 23, { steps: 8 }); await page.mouse.up();
+  const custom = (await files.boundingBox())!;
+  expect(custom.width).toBe(moved.width + 64); expect(custom.height).toBe(moved.height + 20);
+  await files.getByRole('button', { name: '파일 최대화' }).click();
+  await files.getByRole('button', { name: '파일 최소화' }).click();
+  await expect(settings).toHaveAttribute('data-active', 'true');
+  await dock.getByRole('button', { name: '파일', exact: true }).click();
+  await files.getByRole('button', { name: '파일 이전 크기' }).click();
+  expect(await files.boundingBox()).toEqual(custom);
+  await files.getByRole('button', { name: '파일 닫기' }).click();
+  await expect(settings).toBeFocused();
+  await settings.getByRole('button', { name: '해류' }).click();
+  await expect(page.locator('main.desktop')).toHaveClass(/bg-tide/);
+  await page.screenshot({ path: info.outputPath('settings.png') });
+});
+
+test('workspace folders and menu restore independent window stacks', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTitle('작업실 열기').dblclick();
+  await page.getByRole('navigation').getByRole('button', { name: '어시스턴트' }).click();
+  await page.getByTitle('서재 열기').dblclick();
+  await expect(page.locator('[data-window="library:files"]')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: '어시스턴트' })).toHaveCount(0);
+  await page.getByRole('button', { name: '워크스페이스 전환' }).click();
+  await page.locator('.popup').getByRole('button', { name: '작업실' }).click();
+  await expect(page.locator('[data-window="studio:assistant"]')).toBeFocused();
+  await page.getByRole('button', { name: '어시스턴트 최소화' }).click();
+  await page.keyboard.press('Control+Alt+KeyA');
+  await expect(page.locator('[data-window="studio:assistant"]')).toBeFocused();
+  await page.setViewportSize({ width: 670, height: 450 });
+  const rect = (await page.getByRole('dialog', { name: '어시스턴트' }).boundingBox())!;
+  expect(rect.x + rect.width).toBeLessThanOrEqual(670);
+  expect(rect.y + rect.height).toBeLessThanOrEqual(450);
+});
